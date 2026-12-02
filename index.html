@@ -1,0 +1,694 @@
+// Homepage for Nexa Web Studio. Keep page copy grounded in the owner's brief.
+export const route = {
+  path: '/',
+  title: 'Nexa Web Studio | Small Business Websites in East London',
+  description: 'Nexa Web Studio creates websites for East London small businesses, including barbershops, restaurants, car detailers, dealerships and coffee shops. Call or email to discuss a website.',
+  hydration: 'load',
+}
+
+const phone = '0656852362'
+const email = 'nexawebstudio09@gmail.com'
+
+const industries = [
+  {
+    number: '01',
+    name: 'Barbershops',
+    detail: 'Show your services, prices and where customers can find you.',
+  },
+  {
+    number: '02',
+    name: 'Restaurants',
+    detail: 'Put your menu and essential visit details in one clear place.',
+  },
+  {
+    number: '03',
+    name: 'Car detailing',
+    detail: 'Make your services easy to understand and enquire about.',
+  },
+  {
+    number: '04',
+    name: 'Car dealerships',
+    detail: 'Help people explore your offer and get in touch about a vehicle.',
+  },
+  {
+    number: '05',
+    name: 'Coffee shops',
+    detail: 'Share your menu, location and the details customers look for.',
+  },
+]
+
+function Arrow({ diagonal = false }) {
+  return <span className={diagonal ? 'arrow arrow-diagonal' : 'arrow'} aria-hidden="true">↗</span>
+}
+
+function ContactLink({ children, href, variant = 'primary' }) {
+  return (
+    <a className={`button button-${variant}`} href={href}>
+      <span>{children}</span>
+      <Arrow />
+    </a>
+  )
+}
+
+function Header() {
+  return (
+    <header className="site-header">
+      <a className="wordmark" href="#top" aria-label="Nexa Web Studio home">
+        <img className="wordmark-image" src="/images/nexa-brand-card.webp" alt="Nexa Web Studio — Your Business. Our Digital Craft." />
+      </a>
+      <nav className="main-nav" aria-label="Main navigation">
+        <a href="#businesses">Who we help</a>
+        <a href="#packages">Packages</a>
+        <a href="#approach">Our approach</a>
+        <a className="nav-contact" href="#contact">Get in touch <Arrow /></a>
+      </nav>
+    </header>
+  )
+}
+
+function HeroArtwork() {
+  return (
+    <div className="hero-art" aria-label="Illustration of a clear business website layout" role="img">
+      <div className="art-topline"><span>THE ONLINE FIRST IMPRESSION</span><span>01 / 03</span></div>
+      <div className="site-preview">
+        <div className="preview-browser" aria-hidden="true"><i /><i /><i /><span>yourbusiness.co.za</span></div>
+        <div className="preview-content">
+          <div className="preview-kicker"><span className="preview-dot" /> YOUR BUSINESS, CLEARLY</div>
+          <div className="preview-title">What you do.<br /><em>Easy to find.</em></div>
+          <div className="preview-lines"><span /><span /><span /></div>
+          <div className="preview-action">THE NEXA STEP <b>↗</b></div>
+        </div>
+        <div className="preview-note"><span>GOOD DESIGN</span><strong>gets to<br />the point.</strong><i aria-hidden="true">✳</i></div>
+      </div>
+      <div className="art-foot"><span>WHO YOU ARE</span><span>WHAT YOU OFFER</span><span>HOW TO REACH YOU</span></div>
+    </div>
+  )
+}
+
+function Hero() {
+  return (
+    <section className="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <div className="hero-copy">
+        <p className="eyebrow"><span className="eyebrow-rule" /> EAST LONDON · SMALL BUSINESS WEB DESIGN</p>
+        <h1 id="hero-title">Websites that make it easy to <span>choose you.</span></h1>
+        <p className="hero-description">A clear online home for East London small businesses—show customers what you do and how to get in touch.</p>
+        <p className="hero-audience">For barbershops, restaurants, car detailers, dealerships and coffee shops.</p>
+        <div className="hero-actions">
+          <ContactLink href={`tel:${phone}`}>Call 065 685 2362</ContactLink>
+          <a className="text-link" href={`mailto:${email}`}>Email Nexa Web Studio <Arrow /></a>
+        </div>
+        <p className="reply-note"><span className="reply-mark" aria-hidden="true">↳</span> Expect a reply within one day.</p>
+      </div>
+      <HeroArtwork />
+      <div className="hero-index" aria-hidden="true"><span>LOCAL BUSINESS</span><span>01—05</span></div>
+    </section>
+  )
+}
+
+function IndustrySection() {
+  return (
+    <section className="industry-section" id="businesses" aria-labelledby="industry-title">
+      <div className="section-wrap industry-grid">
+        <div className="industry-intro">
+          <p className="eyebrow"><span className="eyebrow-rule" /> WHO IT'S FOR</p>
+          <h2 id="industry-title">Built around the questions your customers ask.</h2>
+          <p>When someone finds your business, they want the useful details without the runaround. A good website puts those details within reach.</p>
+          <a className="text-link text-link-dark" href="#contact">Talk about your website <Arrow /></a>
+        </div>
+        <div className="industry-list">
+          {industries.map((industry) => (
+            <article className="industry-row" key={industry.number}>
+              <span className="industry-number">{industry.number}</span>
+              <h3>{industry.name}</h3>
+              <p>{industry.detail}</p>
+              <span className="industry-arrow" aria-hidden="true">↗</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function PricingSection() {
+  const packages = [
+    {
+      name: 'Starter website',
+      price: 'R500',
+      label: 'Introductory price',
+      features: [
+        'One-page website',
+        'Business information',
+        'Contact details',
+        'WhatsApp contact button',
+      ],
+    },
+    {
+      name: 'Business website',
+      price: 'R1,000',
+      features: [
+        'Up to 3 pages',
+        'Services and products',
+        'Business gallery',
+        'Contact information',
+        'WhatsApp button',
+      ],
+    },
+    {
+      name: 'Professional website',
+      price: 'R1,500',
+      features: [
+        'Up to 5 pages',
+        'Professional design',
+        'Services and gallery',
+        'Contact form',
+        'Social media integration',
+      ],
+    },
+  ]
+
+  return (
+    <section className="pricing-section" id="packages" aria-labelledby="pricing-title">
+      <div className="section-wrap">
+        <div className="pricing-heading">
+          <div>
+            <p className="eyebrow"><span className="eyebrow-rule" /> WEBSITE PACKAGES</p>
+            <h2 id="pricing-title">A clear place to start.</h2>
+          </div>
+          <p>Choose the website size that fits your business. Not sure which package suits you? Call or email and tell me what you need.</p>
+        </div>
+        <div className="pricing-grid">
+          {packages.map((item, index) => (
+            <article className="package-card" key={item.name}>
+              <div className="package-topline">
+                <span className="package-number">0{index + 1} / PACKAGE</span>
+                {item.label && <span className="package-label">{item.label}</span>}
+              </div>
+              <h3>{item.name}</h3>
+              <p className="package-price">{item.price}</p>
+              <ul className="package-features">
+                {item.features.map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+              <a className="package-link" href={`tel:${phone}`}>Call to discuss <Arrow /></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ApproachSection() {
+  return (
+    <section className="approach-section section-wrap" id="approach" aria-labelledby="approach-title">
+      <div className="approach-heading">
+        <p className="eyebrow"><span className="eyebrow-rule" /> THE BASICS, DONE WITH CARE</p>
+        <h2 id="approach-title">Make your first impression <span>count.</span></h2>
+      </div>
+      <div className="approach-content">
+        <p className="approach-lead">Your website should answer three things quickly: who you are, what you offer, and how to reach you.</p>
+        <div className="approach-points">
+          <div><span>01</span><p><strong>Say what you do.</strong> Use plain words your customers recognise.</p></div>
+          <div><span>02</span><p><strong>Show the important details.</strong> Give people a clear reason to take the next step.</p></div>
+          <div><span>03</span><p><strong>Make contact simple.</strong> Put a call or email within easy reach.</p></div>
+        </div>
+      </div>
+      <div className="approach-stamp" aria-hidden="true"><span>GOOD<br />BUSINESS<br />DESERVES<br />GOOD DESIGN</span><i>✳</i></div>
+    </section>
+  )
+}
+
+function ContactSection() {
+  return (
+    <section className="contact-section" id="contact" aria-labelledby="contact-title">
+      <div className="section-wrap contact-inner">
+        <div className="contact-meta"><span>LET'S START WITH A CONVERSATION</span><span>BASED IN EAST LONDON</span></div>
+        <div className="contact-main">
+          <h2 id="contact-title">Ready for a website that feels like <em>your business?</em></h2>
+          <p>Tell me what you do and what you need your website to help with. I’ll get back to you within one day.</p>
+          <div className="contact-actions">
+            <ContactLink href={`tel:${phone}`}>Call 065 685 2362</ContactLink>
+            <ContactLink href={`mailto:${email}`} variant="light">Email Nexa Web Studio</ContactLink>
+          </div>
+        </div>
+        <div className="contact-bottom"><span>ONE CLEAR NEXA STEP</span><span>PHONE OR EMAIL</span></div>
+      </div>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="section-wrap footer-inner">
+        <a className="footer-brand" href="#top">NEXA <span>WEB STUDIO</span></a>
+        <p>Websites for East London small businesses.</p>
+        <a href={`mailto:${email}`}>{email}</a>
+        <span className="footer-credit">Built with <a href="https://playcode.io/ai-website-builder">Playcode</a></span>
+      </div>
+    </footer>
+  )
+}
+
+export default function HomePage() {
+  return (
+    <div className="site-shell">
+      <Header />
+      <main>
+        <Hero />
+        <IndustrySection />
+        <PricingSection />
+        <ApproachSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+        HTML
+       
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>Nexa Web Studio | Websites for Small Businesses</title>
+  <meta name="description" content="Professional websites for East London small businesses. Nexa Web Studio helps businesses build a strong online presence.">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #f5f0e8;
+      line-height: 1.7;
+    }
+
+    :root {
+      --gold: #c6a15b;
+      --dark: #111;
+      --light: #f5f0e8;
+      --grey: #1c1c1c;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      padding: 20px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #333;
+      position: sticky;
+      top: 0;
+      background: #111;
+      z-index: 10;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 590px;
+      padding: 110px 8%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 85% 30%, #382b16 0%, transparent 35%),
+        #111;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.1;
+      margin-bottom: 24px;
+    }
+
+    h1 span, h2 span {
+      color: var(--gold);
+    }
+
+    .hero p {
+      color: #ccc;
+      max-width: 600px;
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 13px 25px;
+      background: var(--gold);
+      color: #111;
+      font-weight: bold;
+      border-radius: 4px;
+      margin: 5px 8px 5px 0;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #e0bd79;
+      transform: translateY(-2px);
+    }
+
+    .button-outline {
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+    }
+
+    section {
+      padding: 85px 8%;
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 45px;
+    }
+
+    h2 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 15px;
+    }
+
+    .section-heading p {
+      color: #aaa;
+    }
+
+    .industries, .packages {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .industry, .package {
+      background: var(--grey);
+      padding: 28px;
+      border: 1px solid #333;
+      border-radius: 8px;
+    }
+
+    .industry h3, .package h3 {
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .industry p, .package p {
+      color: #bbb;
+      font-size: 14px;
+    }
+
+    .pricing {
+      background: #171717;
+    }
+
+    .price {
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--gold);
+      margin: 15px 0;
+    }
+
+    .package ul {
+      list-style: none;
+      margin: 20px 0;
+      color: #ddd;
+      font-size: 14px;
+    }
+
+    .package li {
+      margin: 9px 0;
+    }
+
+    .package li::before {
+      content: "✓ ";
+      color: var(--gold);
+    }
+
+    .featured {
+      border-color: var(--gold);
+    }
+
+    .approach {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .approach p {
+      color: #bbb;
+      margin-top: 15px;
+    }
+
+    .contact {
+      background: #1a1a1a;
+      text-align: center;
+    }
+
+    .contact-details {
+      margin: 25px 0;
+      color: #ddd;
+    }
+
+    .contact-details p {
+      margin: 10px;
+    }
+
+    footer {
+      padding: 30px 8%;
+      text-align: center;
+      border-top: 1px solid #333;
+      color: #888;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav {
+        gap: 13px;
+        flex-wrap: wrap;
+        justify-content: center;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 500px;
+        padding: 75px 7%;
+      }
+
+      section {
+        padding: 65px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a href="#" class="logo"><span>N</span>EXA WEB STUDIO</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#packages">Packages</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">Your Business. Our Digital Expertise.</div>
+      <h1>Websites that make it easy to <span>choose you.</span></h1>
+      <p>
+        We create professional websites that help small businesses
+        build credibility, showcase their services and connect with customers.
+      </p>
+      <a class="button" href="#contact">Get Started</a>
+      <a class="button button-outline" href="#services">Explore Services</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-heading">
+      <div class="eyebrow">Who We Help</div>
+      <h2>Built around <span>your business.</span></h2>
+      <p>Different businesses need different websites. We design with your industry and customers in mind.</p>
+    </div>
+
+    <div class="industries">
+      <article class="industry">
+        <h3>Barbershops</h3>
+        <p>Showcase your services, haircut styles, location and booking contact details.</p>
+      </article>
+
+      <article class="industry">
+        <h3>Restaurants</h3>
+        <p>Present your restaurant, menu, atmosphere, location and contact information.</p>
+      </article>
+
+      <article class="industry">
+        <h3>Car Detailing</h3>
+        <p>Display detailing packages, before-and-after work and ways to request a quote.</p>
+      </article>
+
+      <article class="industry">
+        <h3>Car Dealerships</h3>
+        <p>Showcase your dealership, available vehicles and customer enquiry information.</p>
+      </article>
+
+      <article class="industry">
+        <h3>Coffee Shops</h3>
+        <p>Give customers a taste of your coffee shop, atmosphere, products and location.</p>
+      </article>
+
+      <article class="industry">
+        <h3>Professional Businesses</h3>
+        <p>Build trust with a professional online presence for accounting firms and other services.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="pricing" id="packages">
+    <div class="section-heading">
+      <div class="eyebrow">Our Packages</div>
+      <h2>Simple website <span>packages.</span></h2>
+      <p>Choose a starting point for your business website. Final requirements and pricing can be confirmed before work begins.</p>
+    </div>
+
+    <div class="packages">
+      <article class="package">
+        <h3>Starter Website</h3>
+        <p>Introductory package</p>
+        <div class="price">R500</div>
+        <ul>
+          <li>One-page website</li>
+          <li>Business information</li>
+          <li>Contact details</li>
+          <li>WhatsApp contact button</li>
+        </ul>
+        <a class="button" href="#contact">Enquire Now</a>
+      </article>
+
+      <article class="package featured">
+        <h3>Business Website</h3>
+        <p>For growing businesses</p>
+        <div class="price">R1,000</div>
+        <ul>
+          <li>Up to 3 pages</li>
+          <li>Services and products</li>
+          <li>Business gallery</li>
+          <li>Contact information</li>
+          <li>WhatsApp button</li>
+        </ul>
+        <a class="button" href="#contact">Enquire Now</a>
+      </article>
+
+      <article class="package">
+        <h3>Professional Website</h3>
+        <p>For a bigger online presence</p>
+        <div class="price">R1,500</div>
+        <ul>
+          <li>Up to 5 pages</li>
+          <li>Professional design</li>
+          <li>Services and gallery</li>
+          <li>Contact form</li>
+          <li>Social media integration</li>
+        </ul>
+        <a class="button" href="#contact">Enquire Now</a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="approach">
+      <div class="eyebrow">Our Approach</div>
+      <h2>Your business deserves a <span>strong online presence.</span></h2>
+      <p>
+        At Nexa Web Studio, we believe a good website should clearly explain
+        what your business offers, make a great first impression and help
+        customers contact you easily.
+      </p>
+      <p>
+        We work with you to understand your business and create a website
+        that reflects your brand.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="eyebrow">Let's Work Together</div>
+    <h2>Ready to take your business <span>online?</span></h2>
+    <p>Let's discuss your website project.</p>
+
+    <div class="contact-details">
+      <p><strong>Phone:</strong> 065 685 2362</p>
+      <p><strong>Email:</strong> nexawebstudio09@gmail.com</p>
+      <p><strong>Location:</strong> East London, South Africa</p>
+    </div>
+
+    <a class="button" href="https://wa.me/27656852362" target="_blank" rel="noopener">
+      Chat on WhatsApp
+    </a>
+    <a class="button button-outline" href="mailto:nexawebstudio09@gmail.com">
+      Send an Email
+    </a>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 <span>Nexa Web Studio</span>. All rights reserved.</p>
+  <p>Your Business. Our Digital Expertise.</p>
+</footer>
+
+</body>
+</html>
